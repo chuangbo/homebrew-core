@@ -4,6 +4,7 @@ class Proxygen < Formula
   url "https://github.com/facebook/proxygen/releases/download/v2025.08.04.00/proxygen-v2025.08.04.00.tar.gz"
   sha256 "4d342cab1a4c822cdb18ed28307782f629eeedc18ea6b679c37005af14bccc1d"
   license "BSD-3-Clause"
+  revision 1
   head "https://github.com/facebook/proxygen.git", branch: "main"
 
   bottle do
