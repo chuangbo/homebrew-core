@@ -4,7 +4,7 @@ class Povray < Formula
   url "https://github.com/POV-Ray/povray/archive/refs/tags/v3.7.0.10.tar.gz"
   sha256 "7bee83d9296b98b7956eb94210cf30aa5c1bbeada8ef6b93bb52228bbc83abff"
   license "AGPL-3.0-or-later"
-  revision 13
+  revision 14
   head "https://github.com/POV-Ray/povray.git", branch: "master"
 
   livecheck do
@@ -34,6 +34,9 @@ class Povray < Formula
   depends_on "openexr"
 
   uses_from_macos "zlib"
+
+  # Workaround for Xcode 16.4, issue ref: https://github.com/POV-Ray/povray/issues/479
+  patch :DATA
 
   def install
     ENV.cxx11
@@ -74,3 +77,18 @@ class Povray < Formula
     end
   end
 end
+
+__END__
+diff --git a/source/backend/shape/truetype.cpp b/source/backend/shape/truetype.cpp
+index 7e27ccc3..80ab047c 100644
+--- a/source/backend/shape/truetype.cpp
++++ b/source/backend/shape/truetype.cpp
+@@ -117,7 +117,7 @@ typedef unsigned int ULONG;
+ typedef short FWord;
+ typedef unsigned short uFWord;
+ 
+-#if !defined(TARGET_OS_MAC)
++#if !defined(__MACTYPES__)
+ typedef int Fixed;
+ #endif
+ 
