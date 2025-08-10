@@ -6,6 +6,7 @@ class Watchman < Formula
   url "https://github.com/facebook/watchman/archive/refs/tags/v2025.08.04.00.tar.gz"
   sha256 "8029db629fb386b13e58fdae0657b8f5a8b545bb42d4efd0c3c78a5aaee875ee"
   license "MIT"
+  revision 1
   head "https://github.com/facebook/watchman.git", branch: "main"
 
   bottle do
