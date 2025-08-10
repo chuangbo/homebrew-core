@@ -4,6 +4,7 @@ class Monero < Formula
   url "https://downloads.getmonero.org/cli/monero-source-v0.18.4.1.tar.bz2"
   sha256 "e70e44cae986123c39b77a89a9ee5db431c050a55cc64442993482d085104103"
   license "BSD-3-Clause"
+  revision 1
 
   livecheck do
     url "https://downloads.getmonero.org/cli/source"
