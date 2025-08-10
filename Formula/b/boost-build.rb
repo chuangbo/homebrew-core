@@ -1,8 +1,9 @@
 class BoostBuild < Formula
   desc "C++ build system"
   homepage "https://www.boost.org/build/"
-  url "https://github.com/boostorg/build/archive/refs/tags/boost-1.88.0.tar.gz"
-  sha256 "a131c25bfe7c1b1e20da89a4c6e90a58a4bc55b361ae8c10199bb68b280aab96"
+  # TODO: Restore original url
+  url "https://github.com/boostorg/boost/releases/download/boost-1.89.0.beta1/boost-1.89.0.beta1-b2-nodocs.tar.xz"
+  sha256 "496a3c8c41609d1411a5337aa6b62348ef7996523647a9ae27572ae5e0113dd4"
   license "BSL-1.0"
   version_scheme 1
   head "https://github.com/boostorg/build.git", branch: "develop"
@@ -27,6 +28,7 @@ class BoostBuild < Formula
   conflicts_with "b2-tools", because: "both install `b2` binaries"
 
   def install
+    cd "tools/build"
     system "./bootstrap.sh"
     system "./b2", "--prefix=#{prefix}", "install"
   end
