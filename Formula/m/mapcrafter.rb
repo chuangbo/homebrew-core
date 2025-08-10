@@ -4,7 +4,7 @@ class Mapcrafter < Formula
   url "https://github.com/mapcrafter/mapcrafter/archive/refs/tags/v.2.4.tar.gz"
   sha256 "f3b698d34c02c2da0c4d2b7f4e251bcba058d0d1e4479c0418eeba264d1c8dae"
   license "GPL-3.0-or-later"
-  revision 14
+  revision 15
 
   no_autobump! because: :requires_manual_review
 
@@ -28,6 +28,13 @@ class Mapcrafter < Formula
   patch do
     url "https://github.com/mapcrafter/mapcrafter/commit/28dbc86803650eb487782e937cbb4513dbd0a650.patch?full_index=1"
     sha256 "55edc91aee2fbe0727282d8b3e967ac654455e7fb4ca424c490caf7556eca179"
+  end
+
+  # Fix build with `boost` 1.89.0 using open PR.
+  # PR ref: https://github.com/mapcrafter/mapcrafter/pull/395
+  patch do
+    url "https://github.com/mapcrafter/mapcrafter/commit/3cdeae0427241ba6376bf7776b78f88f8a9db86f.patch?full_index=1"
+    sha256 "2fdd17c11f0155a40304f90bf6292f26ca4121edbacd5e049cdc502d36023779"
   end
 
   def install
