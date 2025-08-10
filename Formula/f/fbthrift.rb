@@ -4,6 +4,7 @@ class Fbthrift < Formula
   url "https://github.com/facebook/fbthrift/archive/refs/tags/v2025.08.04.00.tar.gz"
   sha256 "f81afc8c9df74ffc6eac885e4731d5d5f7b791811d6e3dada2cccb48213ea885"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/facebook/fbthrift.git", branch: "main"
 
   bottle do
