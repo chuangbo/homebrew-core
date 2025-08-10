@@ -4,6 +4,7 @@ class Edencommon < Formula
   url "https://github.com/facebookexperimental/edencommon/archive/refs/tags/v2025.08.04.00.tar.gz"
   sha256 "0221dbae76be1aad707960490b5c14c504465af6799a988da80e9d2bb268366c"
   license "MIT"
+  revision 1
   head "https://github.com/facebookexperimental/edencommon.git", branch: "main"
 
   bottle do
