@@ -4,6 +4,7 @@ class Mvfst < Formula
   url "https://github.com/facebook/mvfst/archive/refs/tags/v2025.08.04.00.tar.gz"
   sha256 "a5241bf9008135c230a72ecc41c3e468992fdf3fa36857498208d10199951422"
   license "MIT"
+  revision 1
   head "https://github.com/facebook/mvfst.git", branch: "main"
 
   bottle do
@@ -26,6 +27,12 @@ class Mvfst < Formula
   depends_on "glog"
   depends_on "libsodium"
   depends_on "openssl@3"
+
+  # Fix build with Boost 1.89.0, pr ref: https://github.com/facebook/mvfst/pull/405
+  patch do
+    url "https://github.com/facebook/mvfst/commit/c8f6f10af5fc028f39ea2bc867b0dda059954ed0.patch?full_index=1"
+    sha256 "54f0a68b5b03b71af8082f5acae9040b3dd847dfef9f975f1557b66f8549e4b8"
+  end
 
   def install
     shared_args = ["-DBUILD_SHARED_LIBS=ON", "-DCMAKE_INSTALL_RPATH=#{rpath}"]
