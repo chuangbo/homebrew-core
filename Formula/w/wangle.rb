@@ -4,6 +4,7 @@ class Wangle < Formula
   url "https://github.com/facebook/wangle/archive/refs/tags/v2025.08.04.00.tar.gz"
   sha256 "9b4ef764a83c3056d8a064f0c9576ffd4987edc3820e0f0576d73426d351bc0f"
   license "Apache-2.0"
+  revision 1
   head "https://github.com/facebook/wangle.git", branch: "main"
 
   bottle do
